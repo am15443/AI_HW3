@@ -20,8 +20,6 @@ The detector was trained on the [Seraphim Drone Detection Dataset](https://huggi
 - **Image size:** 640x640
 - **License:** CC BY 4.0
 
-This dataset was chosen because it labels the **drone itself** as the subject — not objects observed from a drone — which is exactly what the task requires.
-
 ### Model
 
 **YOLOv8n** (nano) from Ultralytics, initialized from COCO-pretrained weights and fine-tuned for 5 epochs on the drone dataset.
@@ -98,4 +96,4 @@ Processes all `.mp4` files in `VIDEO_DIR` and writes one tracked video per input
 - **False positives** — at conf=0.4, the detector occasionally fires on birds or high-contrast background regions. The Kalman filter provides some temporal suppression but does not eliminate these entirely.
 - **Track re-initialization** — if the drone leaves the frame and re-enters, the tracker re-initializes from the next detection, causing a trajectory discontinuity.
 - **Velocity model lag** — rapid direction changes cause the constant-velocity filter to lag for several frames until the update step corrects the estimate.
-- **Limited fine-tuning** — only 5 epochs on 10% of the dataset were used due to compute constraints. A full training run would improve precision. 
+- **Limited fine-tuning** — only 5 epochs on 10% of the dataset were used due to compute constraints. 
